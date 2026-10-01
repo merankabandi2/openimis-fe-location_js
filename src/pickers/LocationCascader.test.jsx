@@ -7,7 +7,7 @@ vi.mock("@openimis/fe-core", async () => {
   const h = (await import("react")).createElement;
   return {
     GetIconComponent: (name) => () => h("span", null, name),
-    useModulesManager: () => ({ getConf: (module, key, defaultValue) => defaultValue }),
+    useModulesManager: () => ({ getConf: (module, key, defaultValue) => defaultValue, getRef: () => null }),
     useTranslations: () => ({
       formatMessage: (id) => id,
       formatMessageWithValues: (id) => id,
