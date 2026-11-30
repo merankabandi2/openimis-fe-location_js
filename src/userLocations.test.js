@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { userLocationsKey } from "./utils";
+import { userLocationsKey } from "./userLocations";
 
 describe("userLocationsKey", () => {
   it("keeps regions at level 0 and districts at level 1 in the full tree", () => {
