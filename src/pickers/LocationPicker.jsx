@@ -6,7 +6,8 @@ import Popper from "@mui/material/Popper";
 import { styled } from "@mui/material/styles";
 import { withModulesManager, combine, useTranslations, useDebounceCb } from "@openimis/fe-core";
 import _debounce from "lodash/debounce";
-import { locationLabel } from "../utils";
+import { locationLabel, userLocationsKey } from "../utils";
+import { DEFAULT_LOCATION_TYPES } from "../constants";
 import { fetchLocationsStr, clearLocations, fetchParentLocationsStr } from "../actions";
 import _ from "lodash";
 
@@ -65,7 +66,11 @@ const LocationPicker = (props) => {
   const isLoading = useSelector((state) => state.loc[`fetchingL${locationLevel}s`]);
   const options = useSelector((state) => state.loc[`l${locationLevel}s`] ?? []);
 
-  const restricted = useSelector((state) => state.loc[`userL${locationLevel}s`]);
+  const restrictedKey = userLocationsKey(
+    modulesManager.getConf("fe-location", "Location.types", DEFAULT_LOCATION_TYPES),
+    locationLevel,
+  );
+  const restricted = useSelector((state) => (restrictedKey ? state.loc[restrictedKey] : undefined));
   // A superuser administers the whole tree, so the restriction must not apply to them: the
   // list it narrows to is built from the parents of the user's own assigned districts, which
   // can never contain a region created moments ago, nor any location they do not hold
